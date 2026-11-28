@@ -243,54 +243,405 @@ def form(out):
 
 
 # ─────────────────────────────── 03 selected work ───────────────────────────────
+#
+# Ranked by strength, not by date: a flagship, eight featured cards, a build log
+# that puts every project on a 2026 calendar, then compact tiles (newest first).
+# Dates come from each repository's first and last push.
 
-PROJECTS = [
-    ("rag-kit", "rag-kit", "RAG PLATFORM",
-     "Multi-tenant RAG SaaS with knowledge bases, PDF ingestion, cited chat, teams, usage limits and an operator admin panel.",
-     "React · TypeScript · ASP.NET Core · FastAPI · Qdrant · Gemini · Postgres", False),
-    ("nogorsathi", "NogorSathi AI", "AUTONOMOUS AGENT",
-     "A Gemma 4 function-calling agent that weighs traffic, waterlogging, night safety and fare to pick the right Dhaka commute.",
-     "Gemma 4 · Function Calling · Gemini API · Python", False),
-    ("chokh", "Chokh", "VISION · ACCESSIBILITY",
-     "AI eyes for the visually impaired. It narrates surroundings and reads printed text aloud in Bengali, hazards first.",
-     "React · ASP.NET Core · Gemini Vision · Web Speech API", True),
-    ("takarunway", "TakaRunway", "FINTECH · FULL-STACK",
-     "Personal ledger and cashflow-runway manager for salaried professionals in Dhaka: burn rate, surplus and goals, live.",
-     "Next.js 15 · React 19 · TypeScript · Supabase · Tailwind CSS", True),
-    ("mango", "Mango Fraud Detection", "COMPUTER VISION",
-     "Identifies a mango's true variety from a photo and scores fraud against the seller's claimed variety and price.",
-     "PyTorch · FastAPI · ASP.NET Core 8 · React · PostgreSQL", False),
-    ("queuestorm", "QueueStorm Investigator", "AI SUPPORT COPILOT",
-     "Checks each support complaint against the customer's transactions, routes it and drafts a safety-checked reply.",
-     "ASP.NET Core 8 · Minimal API · Claude API · Docker", False),
-    ("english-rag", "English Learning RAG", "RAG · NLP",
-     "Ask a grammar book anything and get grounded answers with page-level citations, from PDF pipeline to chat UI.",
-     "FastAPI · Qdrant · Gemini · ASP.NET Core · React · Supabase", False),
-    ("shilpohub", "ShilpoHubBD", "FULL-STACK PLATFORM",
-     "A heritage marketplace connecting Bangladeshi artisans with buyers: commerce, live auctions, realtime chat, traceability.",
-     "React 19 · ASP.NET Core 8 · SignalR · PostgreSQL · Supabase", False),
+SKY = "#60a5fa"
+VIOLET = "#a78bfa"
+CORAL = "#f0876a"
+TEAL = "#2dd4bf"
+ROSE = "#f472b6"
+AMBER = "#f5b942"
+SOFT = "#d6d3cc"
+CARD = "#111114"
+
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def span(start, end=None):
+    """'2026-07-26', '2026-10-29' -> 'JUL → OCT 2026'."""
+    (y1, m1), (y2, m2) = (int(start[:4]), int(start[5:7])), (int((end or start)[:4]), int((end or start)[5:7]))
+    if (y1, m1) == (y2, m2):
+        return f"{MONTHS[m1 - 1]} {y1}"
+    if y1 == y2:
+        return f"{MONTHS[m1 - 1]} → {MONTHS[m2 - 1]} {y2}"
+    return f"{MONTHS[m1 - 1]} {y1} → {MONTHS[m2 - 1]} {y2}"
+
+
+FLAGSHIP = dict(
+    slug="factorybrain", name="FactoryBrain", start="2026-10-23", end="2026-11-20",
+    kind="AI OPERATIONS PLATFORM  ·  GARMENT MANUFACTURING",
+    tagline="The whole factory floor, live, in one place.",
+    desc=("Operations platform for Bangladeshi garment (RMG) factories: live line throughput, "
+          "machine health and energy, QC defects and floor alerts, with AI agents working over "
+          "a factory knowledge graph."),
+    stats=[("20+", "MODULES"), ("8", "ACCESS ROLES"), ("38", "DOCUMENT TYPES")],
+    modules=[
+        ("Line board", "Throughput, bottlenecks, WIP"),
+        ("QC vision", "Defect boxes, DHU from reviews"),
+        ("Ask BunonBrain", "Hybrid RAG that cites sources"),
+        ("Agents", "Risk tiers and an approval queue"),
+        ("Machines & IoT", "Telemetry, uptime, downtime"),
+        ("Floor alerts", "Broadcast live over SignalR"),
+    ],
+    stack=["Next.js 15", "ASP.NET Core 9", "PostgreSQL · pgvector", "SignalR", "FastAPI", "YOLO · ByteTrack", "Gemini"],
+)
+
+FEATURED = [
+    dict(slug="rag-kit", name="rag-kit", start="2026-09-07", end="2026-10-05", accent=SKY,
+         kind="RAG PLATFORM  ·  SAAS", tagline="Clone, configure, ingest, ask.",
+         desc="Multi-tenant RAG SaaS: knowledge bases, PDF ingestion, cited chat, teams, usage limits and an operator admin panel.",
+         points=["One Qdrant collection per knowledge base", "API keys, billing plans and usage analytics",
+                 "React talks only to .NET; Python runs the RAG"],
+         stack=["React", "TypeScript", "ASP.NET Core", "FastAPI", "Qdrant", "Gemini", "PostgreSQL"],
+         live=False, context="PERSONAL BUILD"),
+    dict(slug="nogorsathi", name="NogorSathi AI", start="2026-07-26", end="2026-07-26", accent=EMERALD_SOFT,
+         kind="AUTONOMOUS AGENT", tagline="The right route in Dhaka, not just the fastest.",
+         desc="A Gemma 4 function-calling agent that weighs traffic, waterlogging, night safety and fare to choose a commute.",
+         points=["Gemma 4 MoE with native tool calling", "Puts safety and reliability ahead of raw ETA",
+                 "Bangla in and out, no translation step"],
+         stack=["Gemma 4", "Gemini API", "Python", "Function calling", "JavaScript"],
+         live=False, context="BUILD WITH GEMMA  ·  GDE FEATURED", award=True),
+    dict(slug="supplier-quote", name="Supplier Quote Checker", start="2026-11-03", end="2026-11-05", accent=AMBER,
+         kind="AGENTIC DOCUMENT AI", tagline="AI reads. Code decides. A person settles doubt.",
+         desc="Checks supplier quotations against the purchase request and company rules, then approves, rejects or asks a person.",
+         points=["Pulls 24 fields out of every supplier PDF", "Re-checks quantity, price, VAT and totals",
+                 "Quotes the exact PDF text behind each reason"],
+         stack=["Python", "LangGraph", "OpenAI", "Streamlit"],
+         live=True, context="PERSONAL BUILD"),
+    dict(slug="chokh", name="Chokh", start="2026-08-17", end="2026-08-20", accent=ROSE,
+         kind="VISION  ·  ACCESSIBILITY", tagline="AI eyes for people who cannot see.",
+         desc="Narrates the surroundings and reads printed text aloud in Bengali, hazards first, with no button to press.",
+         points=["Continuous narration from the live camera", "Hazards are always spoken first",
+                 "Mobile-first, a single large on/off toggle"],
+         stack=["React", "Vite", "ASP.NET Core", "Gemini Vision", "Web Speech API"],
+         live=True, context="ML BANGLADESH HACKATHON", award=True),
+    dict(slug="shilpohub", name="ShilpoHubBD", start="2026-07-27", end="2026-10-29", accent=GOLD,
+         kind="HERITAGE MARKETPLACE", tagline="Crafts sold by the people who make them.",
+         desc="Connects Bangladeshi artisans with buyers through direct commerce, live auctions, realtime chat and traceability.",
+         points=["Live auctions and chat over SignalR", "Clean Architecture backend, feature-based UI",
+                 "Culture, tourism and education in one place"],
+         stack=["React 19", "ASP.NET Core 8", "SignalR", "PostgreSQL", "Supabase"],
+         live=False, context="PERSONAL BUILD"),
+    dict(slug="bruhcode", name="BruhCode", start="2026-10-14", end="2026-10-14", accent=VIOLET,
+         kind="COMPETITIVE PROGRAMMING HUB", tagline="Every coding contest in one calendar.",
+         desc="Pulls contests from Codeforces, LeetCode, AtCoder, CodeChef and GeeksforGeeks into one calendar, with live rooms.",
+         points=["Practice rooms with a live leaderboard", "Discussions stay locked until you solve it",
+                 "Brain Gym: complexity and debugging games"],
+         stack=["React 19", "ASP.NET Core 10", "SignalR", "PostgreSQL", "Tailwind CSS"],
+         live=False, context="PERSONAL BUILD"),
+    dict(slug="mango", name="Mango Fraud Detection", start="2026-07-30", end="2026-09-17", accent=CORAL,
+         kind="COMPUTER VISION", tagline="Know the mango before you pay for it.",
+         desc="Identifies a mango's real variety from a photo and scores fraud against the seller's claimed variety and price.",
+         points=["Variety classification from a single photo", "Fraud score with an instant verdict",
+                 "Swappable AI backend, optional persistence"],
+         stack=["PyTorch", "FastAPI", "ASP.NET Core 8", "React", "PostgreSQL"],
+         live=False, context="PERSONAL BUILD"),
+    dict(slug="takarunway", name="TakaRunway", start="2026-08-30", end="2026-08-30", accent=TEAL,
+         kind="FINTECH  ·  FULL-STACK", tagline="How long will this month's money last?",
+         desc="Personal ledger and cashflow-runway manager for salaried professionals in Dhaka.",
+         points=["Live burn rate, surplus and runway", "What-if: what a spending cut would recover",
+                 "Every figure recomputed as the ledger changes"],
+         stack=["Next.js 15", "React 19", "TypeScript", "Supabase", "Tailwind CSS"],
+         live=True, context="LOFISTACK HACKATHON", award=True),
 ]
 
+MORE = [
+    dict(slug="rag-universe", name="RAG Universe", start="2026-11-12", end="2026-11-12", kind="LEARNING RESOURCE",
+         desc="An open course on RAG: maths, algorithms, evaluation and production systems.",
+         stack="Python · Jupyter"),
+    dict(slug="avenzaq", name="Avenzaq", start="2026-10-11", end="2026-10-11", kind="E-COMMERCE",
+         desc="Multi-vendor marketplace with seller shops, product variants and live notifications.",
+         stack="ASP.NET Core 10 · React 19 · SignalR · PostgreSQL"),
+    dict(slug="shikho-english", name="Shikho English", start="2026-10-14", end="2026-10-15", kind="AI TUTOR",
+         desc="English tutor for SSC students: grammar checks, explanations, quizzes and progress.",
+         stack="ASP.NET Core 10 · React 19 · Gemini · PostgreSQL"),
+    dict(slug="synapsegrid", name="SynapseGrid.ai", start="2026-09-18", end="2026-09-18", kind="ENERGY OPTIMISATION",
+         desc="An LLM reads operator notes; a linear program schedules solar, battery and grid.",
+         stack="Python · FastAPI · LLM · Linear programming", live=True, event="BUP CSE FEST"),
+    dict(slug="study-assistant", name="AI Study Assistant", start="2026-09-12", end="2026-09-12", kind="VOICE · BANGLA",
+         desc="Ask by text or voice and get a simple Bangla answer, read aloud.",
+         stack="React · .NET 8 · Gemini"),
+    dict(slug="smart-shelf", name="Smart Shelf Robot", start="2026-09-20", end="2026-09-20", kind="ROBOTICS · VISION",
+         desc="Vision-guided pick-and-place with ArUco markers and A* path planning.",
+         stack="Python · OpenCV"),
+    dict(slug="english-rag", name="English Learning RAG", start="2026-08-31", end="2026-11-27", kind="RAG · NLP",
+         desc="Ask your own PDFs and see the page behind every claim in the answer.",
+         stack="Python · Qdrant · bge-m3 · Gemini"),
+    dict(slug="smart-office", name="Smart Office Monitor", start="2026-07-04", end="2026-07-04", kind="IOT",
+         desc="Simulated IoT office with a live 3D dashboard and a Discord bot.",
+         stack="Node.js · Socket.IO · React · SQLite", event="IUT TECHATHON"),
+    dict(slug="cowork", name="CoWork Booking API", start="2026-07-09", end="2026-07-09", kind="BACKEND",
+         desc="Multi-tenant coworking booking API, bugs fixed to a strict contract.",
+         stack="FastAPI · SQLAlchemy · JWT", event="IUT ICT FEST"),
+    dict(slug="queuestorm", name="QueueStorm Investigator", start="2026-06-26", end="2026-06-26", kind="AI SUPPORT COPILOT",
+         desc="Checks each complaint against the customer's transactions and drafts a safe reply.",
+         stack="ASP.NET Core 8 · Claude API · Docker", event="BKASH SUST"),
+    dict(slug="doctor-mcp", name="Doctor MCP Server", start="2026-06-11", end="2026-06-11", kind="MCP",
+         desc="MCP server for doctor scheduling over an existing MySQL database.",
+         stack="Node.js · Express · MySQL"),
+    dict(slug="ai-algorithms", name="AI Algorithms", start="2026-04-25", end="2026-10-22", kind="FROM SCRATCH",
+         desc="Constraint satisfaction and A* search, implemented from first principles.",
+         stack="Python · Jupyter"),
+    dict(slug="portfolio", name="Portfolio", start="2026-03-08", end="2026-10-15", kind="PERSONAL SITE",
+         desc="Personal portfolio site, live on Vercel.",
+         stack="React · .NET · Supabase", live=True),
+    dict(slug="web-builds", name="learnEnglish & web builds", start="2026-02-21", end="2026-05-03", kind="FULL-STACK",
+         desc="AI grammar platform plus FreshBox, Startup and coding-platform builds.",
+         stack="React · ASP.NET Core · OpenAI"),
+    dict(slug="elearning-api", name="E-Learning API", start="2026-01-07", end="2026-09-16", kind="BACKEND",
+         desc="Courses, assessments, payments and gamification behind a REST API.",
+         stack="ASP.NET Core · PostgreSQL"),
+    dict(slug="flappy", name="Flappy Bird", start="2025-05-13", end="2025-05-13", kind="GAME",
+         desc="A Java Swing take on the flappy-bird arcade game.",
+         stack="Java · Swing"),
+]
 
-def project_card(out, idx, slug, name, kind, desc, tech, live):
-    CW, CH = 580, 344
-    doc = Doc(CW, CH, f"{name} — {kind.lower()}. {desc}")
+MORE.sort(key=lambda p: p["start"], reverse=True)  # newest first
+
+_GRAD = [0]
+
+
+def glow(doc, cx, cy, r, color, opacity):
+    _GRAD[0] += 1
+    gid = f"g{_GRAD[0]}"
+    doc.define(f'<radialGradient id="{gid}" cx="{cx}" cy="{cy}" r="{r}" gradientUnits="userSpaceOnUse">'
+               f'<stop offset="0" stop-color="{color}" stop-opacity="{opacity}"/>'
+               f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>')
+    doc.add(f'<rect width="{doc.w}" height="{doc.h}" rx="16" fill="url(#{gid})"/>')
+
+
+def pill(doc, x, y, label, color, fill=CARD, dot=False, text=None, anchor="start", size=10, h=26):
+    """A rounded label; y is the top. Returns its width."""
+    tw = MONO.width(label, size, 1.8)
+    w = tw + 28 + (14 if dot else 0)
+    if anchor == "end":
+        x -= w
+    doc.add(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{fill}" '
+            f'stroke="{color}" stroke-opacity="0.55"/>')
+    tx = x + 14
+    if dot:
+        doc.add(f'<circle cx="{tx + 3:.1f}" cy="{y + h / 2}" r="3" fill="{color}"/>')
+        tx += 14
+    doc.text(MONO, label, tx, y + h / 2 + size * 0.36, size, text or OFF, tracking=1.8)
+    return w
+
+
+def chips(doc, items, x, y, max_w, size=11.5, h=28, gap=8):
+    """Wrapped row of stack chips; y is the top of the first row. Returns the bottom."""
+    cx, cy = x, y
+    for item in items:
+        w = SANS.width(item, size) + 26
+        if cx > x and cx + w > x + max_w:
+            cx, cy = x, cy + h + gap
+        doc.add(f'<rect x="{cx:.1f}" y="{cy}" width="{w:.1f}" height="{h}" rx="7" fill="#16161a" stroke="{LINE}"/>')
+        doc.text(SANS, item, cx + 13, cy + h / 2 + size * 0.36, size, SOFT)
+        cx += w + gap
+    return cy + h
+
+
+def one_line(font, s, size, max_w):
+    assert font.width(s, size) <= max_w, f"does not fit on one line: {s!r}"
+
+
+def flagship(out):
+    p = FLAGSHIP
+    CW, CH = W, 640
+    doc = Doc(CW, CH, f"Flagship project: {p['name']} — {p['kind'].title()}. {p['desc']}")
+    panel(doc, CH, 18)
+    glow(doc, 140, 60, 620, EMERALD, 0.16)
+    glow(doc, 1080, 600, 520, GOLD, 0.07)
+    x, colw = PAD, 560
+
+    doc.add(f'<rect x="{x}" y="64" width="9" height="9" transform="rotate(45 {x + 4.5} 68.5)" fill="{GOLD}"/>')
+    doc.text(MONO, "FLAGSHIP PROJECT", x + 22, 73, 11, GOLD, tracking=3)
+    right = W - PAD
+    right -= pill(doc, right, 52, "ACTIVE", EMERALD, dot=True, anchor="end") + 10
+    pill(doc, right, 52, span(p["start"], p["end"]), LINE, anchor="end", text=MUTED)
+
+    doc.text(MONO, p["kind"], x, 142, 11, EMERALD_SOFT, tracking=2.4)
+    doc.text(DISPLAY, p["name"], x, 214, 66, OFF)
+    one_line(SERIF_IT, p["tagline"], 27, colw)
+    doc.text(SERIF_IT, p["tagline"], x, 262, 27, SOFT)
+    last = doc.paragraph(SANS, p["desc"], x, 312, 16, MUTED, colw, leading=1.6)
+    assert last <= 312 + 2 * 16 * 1.6 + 0.1, "flagship description longer than 3 lines"
+
+    sy = 440
+    for i, (num, label) in enumerate(p["stats"]):
+        sx = x + i * 190
+        doc.text(SERIF, num, sx, sy, 46, OFF)
+        doc.text(MONO, label, sx, sy + 26, 9.5, DIM, tracking=2.2)
+    bottom = chips(doc, p["stack"], x, 500, colw)
+    assert bottom <= 572, "flagship stack chips overflow"
+
+    # module map on the right
+    mx, my, mw = 700, 112, W - PAD - 700
+    doc.text(MONO, "MODULE MAP", mx, my, 10, DIM, tracking=2.4)
+    hairline(doc, mx + MONO.width("MODULE MAP", 10, 2.4) + 16, my - 4, mx + mw)
+    tw, th, g = (mw - 16) / 2, 112, 16
+    for i, (title, sub) in enumerate(p["modules"]):
+        tx, ty = mx + (i % 2) * (tw + g), my + 24 + (i // 2) * (th + g)
+        hot = i == 0
+        doc.add(f'<rect x="{tx:.1f}" y="{ty}" width="{tw:.1f}" height="{th}" rx="12" fill="{CARD}" '
+                f'stroke="{EMERALD if hot else LINE}" stroke-opacity="{0.8 if hot else 1}"/>')
+        doc.add(f'<rect x="{tx + 20:.1f}" y="{ty + 22}" width="18" height="2" fill="{EMERALD_SOFT if hot else GOLD}"/>')
+        doc.text(MONO, f"{i + 1:02d}", tx + tw - 20, ty + 28, 10, DIM, anchor="end", tracking=1.5)
+        doc.text(DISPLAY_MED, title, tx + 20, ty + 62, fit(DISPLAY_MED, title, 19, tw - 40), OFF)
+        doc.text(SANS, sub, tx + 20, ty + 88, fit(SANS, sub, 13, tw - 40), MUTED)
+
+    hairline(doc, x, 584, W - PAD)
+    doc.text(MONO, "UI BRANDED BUNONBRAIN  ·  ENGLISH + BANGLA", x, 614, 10, DIM, tracking=2)
+    doc.text(MONO, "OPEN REPOSITORY  ↗", W - PAD, 614, 10.5, EMERALD_SOFT, anchor="end", tracking=2)
+    save(doc, f"work-{p['slug']}.svg", out)
+
+
+def feature_card(out, idx, p):
+    CW, CH = 580, 600
+    a = p["accent"]
+    doc = Doc(CW, CH, f"{p['name']} ({span(p['start'], p['end'])}) — {p['kind'].title()}. {p['desc']}")
     panel(doc, CH, 16)
-    x = 44
-    doc.text(SERIF, f"{idx:02d}", x - 2, 76, 44, OFF, opacity=0.9)
-    doc.text(MONO, kind, CW - x, 64, 10.5, EMERALD_SOFT, anchor="end", tracking=2.2)
-    if live:
-        lw = MONO.width("LIVE", 9.5, 2.2) + 26
-        lx = CW - x - lw
-        doc.add(f'<rect x="{lx}" y="78" width="{lw}" height="22" rx="11" fill="none" stroke="{EMERALD}" stroke-opacity="0.7"/>')
-        doc.add(f'<circle cx="{lx + 11}" cy="89" r="2.5" fill="{EMERALD}"/>')
-        doc.text(MONO, "LIVE", lx + 19, 92.5, 9.5, OFF, tracking=2.2)
-    doc.text(DISPLAY, name, x, 150, fit(DISPLAY, name, 38, CW - 2 * x), OFF)
-    doc.paragraph(SANS, desc, x, 192, 17, MUTED, CW - 2 * x, leading=1.5)
-    hairline(doc, x, 278, CW - x)
-    doc.text(MONO, tech, x, 310, fit(MONO, tech, 12.5, CW - 2 * x - 30, 0.4), DIM, tracking=0.4)
-    doc.text(SANS, "↗", CW - x, 312, 19, EMERALD_SOFT, anchor="end")
-    save(doc, f"work-{slug}.svg", out)
+    glow(doc, CW - 40, 20, 420, a, 0.14)
+    x, iw = 44, CW - 88
+
+    doc.text(SERIF, f"{idx:02d}", x - 2, 84, 46, a)
+    right = CW - x
+    if p.get("live"):
+        right -= pill(doc, right, 52, "LIVE", EMERALD, dot=True, anchor="end") + 8
+    pill(doc, right, 52, span(p["start"], p["end"]), LINE, anchor="end", text=MUTED)
+
+    doc.text(MONO, p["kind"], x, 134, 10.5, a, tracking=2.2)
+    doc.text(DISPLAY, p["name"], x, 182, fit(DISPLAY, p["name"], 38, iw), OFF)
+    one_line(SERIF_IT, p["tagline"], 21, iw)
+    doc.text(SERIF_IT, p["tagline"], x, 220, 21, SOFT)
+    last = doc.paragraph(SANS, p["desc"], x, 262, 15, MUTED, iw, leading=1.55)
+    assert last <= 262 + 2 * 15 * 1.55 + 0.1, f"{p['name']}: description longer than 3 lines"
+
+    doc.text(MONO, "HIGHLIGHTS", x, 350, 9.5, DIM, tracking=2.4)
+    for i, pt in enumerate(p["points"]):
+        y = 382 + i * 30
+        doc.add(f'<rect x="{x}" y="{y - 9}" width="6" height="6" rx="1" fill="{a}"/>')
+        one_line(SANS, pt, 14.5, iw - 20)
+        doc.text(SANS, pt, x + 20, y, 14.5, SOFT)
+
+    bottom = chips(doc, p["stack"], x, 462, iw, size=11, h=26, gap=7)
+    assert bottom <= 530, f"{p['name']}: stack chips overflow"
+
+    hairline(doc, x, 546, CW - x)
+    if p.get("award"):
+        doc.add(f'<rect x="{x}" y="568" width="7" height="7" transform="rotate(45 {x + 3.5} 571.5)" fill="{GOLD}"/>')
+        doc.text(MONO, p["context"], x + 18, 576, fit(MONO, p["context"], 10, iw - 150, 1.8), GOLD, tracking=1.8)
+    else:
+        doc.text(MONO, p["context"], x, 576, 10, DIM, tracking=1.8)
+    doc.text(MONO, "REPO  ↗", CW - x, 576, 10.5, a, anchor="end", tracking=2)
+    save(doc, f"card-{p['slug']}.svg", out)
+
+
+def tile(out, p):
+    CW, CH = 580, 212
+    doc = Doc(CW, CH, f"{p['name']} ({span(p['start'], p['end'])}) — {p['desc']}")
+    panel(doc, CH, 14)
+    x, iw = 36, CW - 72
+    when = span(p["start"], p["end"])
+    doc.text(MONO, when, x, 50, 10.5, EMERALD_SOFT, tracking=2)
+    doc.text(MONO, p["kind"], x + MONO.width(when, 10.5, 2) + 18, 50, 10.5, DIM, tracking=2)
+    right = CW - x
+    if p.get("live"):
+        right -= pill(doc, right, 32, "LIVE", EMERALD, dot=True, anchor="end", size=9.5, h=24) + 8
+    if p.get("event"):
+        pill(doc, right, 32, p["event"], GOLD, anchor="end", size=9.5, h=24, text=GOLD)
+    doc.text(DISPLAY, p["name"], x, 96, fit(DISPLAY, p["name"], 27, iw), OFF)
+    last = doc.paragraph(SANS, p["desc"], x, 128, 14.5, MUTED, iw, leading=1.5)
+    assert last <= 128 + 14.5 * 1.5 + 0.1, f"{p['name']}: description longer than 2 lines"
+    hairline(doc, x, 168, CW - x)
+    doc.text(MONO, p["stack"], x, 192, fit(MONO, p["stack"], 11, iw - 40, 0.3), DIM, tracking=0.3)
+    doc.text(SANS, "↗", CW - x, 194, 16, EMERALD_SOFT, anchor="end")
+    save(doc, f"more-{p['slug']}.svg", out)
+
+
+def build_log(out):
+    """Every 2026 project on one calendar, packed into lanes."""
+    from datetime import date
+    items = [dict(FLAGSHIP, accent=EMERALD_SOFT, star=True)] + FEATURED + [m for m in MORE if m["start"] >= "2026"]
+    x0, x1 = PAD + 10, W - PAD - 10
+    t0, t1 = date(2026, 1, 1).toordinal(), date(2026, 12, 1).toordinal()
+    def X(d):
+        return x0 + (date.fromisoformat(d).toordinal() - t0) / (t1 - t0) * (x1 - x0)
+
+    lanes, placed = [], []
+    for p in sorted(items, key=lambda p: p["start"]):
+        bx1, bx2 = X(p["start"]), max(X(p["end"]), X(p["start"]) + 12)
+        lw = SANS.width(p["name"], 13) + 12 + (18 if p.get("award") or p.get("event") else 0)
+        options = [(False, bx1, bx2 + lw), (True, bx1 - lw, bx2)]
+        options = [o for o in options if x0 - 6 <= o[1] and o[2] <= x1 + 2]
+        choice = None
+        for li, spans in enumerate(lanes):
+            for left, lo, hi in options:
+                if all(hi + 16 < a or lo > b + 16 for a, b in spans):
+                    choice = (li, left, lo, hi)
+                    break
+            if choice:
+                break
+        if not choice:
+            left, lo, hi = options[0]
+            lanes.append([])
+            choice = (len(lanes) - 1, left, lo, hi)
+        li, left, lo, hi = choice
+        lanes[li].append((lo, hi))
+        placed.append((p, li, bx1, bx2, left))
+
+    top, lane_h = 150, 34
+    H = top + len(lanes) * lane_h + 70
+    doc = Doc(W, H, "Build log: every 2026 project placed on a calendar by the dates it was built.")
+    panel(doc, H, 18)
+    doc.text(MONO, "BUILD LOG", PAD, 70, 11, OFF, tracking=3)
+    doc.text(SERIF_IT, "When each project was built, 2026", PAD + MONO.width("BUILD LOG", 11, 3) + 20, 71, 19, MUTED)
+    lx = W - PAD
+    for label, color, shape in [("HACKATHON", GOLD, "d"), ("FEATURED", EMERALD_SOFT, "b"), ("OTHER", DIM, "b")]:
+        lx -= MONO.width(label, 9.5, 2)
+        doc.text(MONO, label, lx, 72, 9.5, DIM, tracking=2)
+        lx -= 18
+        if shape == "d":
+            doc.add(f'<rect x="{lx + 2}" y="63" width="7" height="7" transform="rotate(45 {lx + 5.5} 66.5)" fill="{color}"/>')
+        else:
+            doc.add(f'<rect x="{lx}" y="63" width="12" height="6" rx="3" fill="{color}"/>')
+        lx -= 22
+
+    axis_y = 112
+    for m in range(12):
+        mx = X(f"2026-{m + 1:02d}-01")
+        nx = X(f"2026-{m + 2:02d}-01") if m < 11 else x1
+        doc.text(MONO, MONTHS[m], (mx + nx) / 2, axis_y, 10, DIM if m < 11 else "#3a3a40", anchor="middle", tracking=2)
+        doc.add(f'<rect x="{mx:.1f}" y="{axis_y + 16}" width="1" height="{H - axis_y - 60}" fill="{LINE}" opacity="0.7"/>')
+    doc.add(f'<rect x="{x1:.1f}" y="{axis_y + 16}" width="1" height="{H - axis_y - 60}" fill="{LINE}" opacity="0.7"/>')
+
+    now = X("2026-11-28")
+    doc.add(f'<rect x="{now:.1f}" y="{axis_y + 16}" width="1.5" height="{H - axis_y - 60}" fill="{EMERALD}" opacity="0.8"/>')
+    doc.text(MONO, "NOW", now, H - 26, 9.5, EMERALD_SOFT, anchor="middle", tracking=2)
+
+    featured = {f["slug"] for f in FEATURED} | {FLAGSHIP["slug"]}
+    for p, li, bx1, bx2, left in placed:
+        cy = top + li * lane_h + 4
+        is_feat = p["slug"] in featured
+        color = p.get("accent", EMERALD_SOFT) if is_feat else "#4a4a52"
+        doc.add(f'<rect x="{bx1:.1f}" y="{cy - 4}" width="{bx2 - bx1:.1f}" height="8" rx="4" fill="{color}"/>')
+        hack = p.get("award") or p.get("event")
+        name_color = OFF if is_feat else MUTED
+        if left:
+            tx = bx1 - 10
+            if hack:
+                tx -= 14
+                doc.add(f'<rect x="{tx + 4}" y="{cy - 4}" width="7" height="7" transform="rotate(45 {tx + 7.5} {cy - 0.5})" fill="{GOLD}"/>')
+                tx -= 4
+            doc.text(SANS, p["name"], tx, cy + 4.5, 13, name_color, anchor="end")
+        else:
+            tx = bx2 + 10
+            if hack:
+                doc.add(f'<rect x="{tx}" y="{cy - 4}" width="7" height="7" transform="rotate(45 {tx + 3.5} {cy - 0.5})" fill="{GOLD}"/>')
+                tx += 16
+            doc.text(SANS, p["name"], tx, cy + 4.5, 13, name_color)
+    save(doc, "work-timeline.svg", out)
 
 
 # ─────────────────────────────── 04 toolkit ───────────────────────────────
@@ -566,22 +917,26 @@ def main():
     for slug, num, title, note in [
         ("identity", "01", "IDENTITY", "WHO · WHAT · HOW"),
         ("form", "02", "CURRENT FORM", "WHERE THE WORK IS"),
-        ("work", "03", "SELECTED WORK", "REAL REPOSITORIES"),
+        ("work", "03", "SELECTED WORK", "BEST FIRST · DATED"),
         ("toolkit", "04", "TOOLKIT", "INSTRUMENTS OF CHOICE"),
         ("achievements", "05", "ACHIEVEMENTS", "THE CABINET"),
         ("performance", "06", "PERFORMANCE", "LIVE · REFRESHED EVERY 6H"),
         ("connect", "07", "CONNECT", "OPEN CHANNEL"),
     ]:
         band(args.out, slug, num, title, note)
-    subband(args.out, "squad", "THE FULL SQUAD", "EVERY OTHER PROJECT")
+    subband(args.out, "more", "MORE BUILDS", "EVERY OTHER PROJECT · NEWEST FIRST")
     subband(args.out, "practice", "TRAINING GROUND", "PROBLEM-SOLVING ARCHIVES")
     subband(args.out, "cabinet", "HACKATHON CABINET", "SEVEN BUILDS · 2026")
     subband(args.out, "social", "SOCIAL", "FOLLOW · MESSAGE · WATCH")
     subband(args.out, "code", "CODE", "REPOSITORIES · CONTEST PROFILES")
     identity(args.out)
     form(args.out)
-    for i, p in enumerate(PROJECTS, 1):
-        project_card(args.out, i, *p)
+    flagship(args.out)
+    for i, p in enumerate(FEATURED, 1):
+        feature_card(args.out, i, p)
+    build_log(args.out)
+    for p in MORE:
+        tile(args.out, p)
     toolkit(args.out)
     scoreboard(args.out)
     honours(args.out)

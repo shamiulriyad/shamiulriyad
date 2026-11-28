@@ -37,64 +37,122 @@
 <a name="work"></a>
 <img src="./assets/s-work.svg" width="100%" alt="03 — Selected work" />
 
+<a href="https://github.com/shamiulriyad/FactoryBrain"><img src="./assets/work-factorybrain.svg" width="100%" alt="Flagship — FactoryBrain (OCT → NOV 2026): Operations platform for Bangladeshi garment (RMG) factories: live line throughput, machine health and energy, QC defects and floor alerts, with AI agents working over a factory knowledge graph." /></a>
+<p align="center"><sub><a href="https://github.com/shamiulriyad/FactoryBrain">FactoryBrain repository ↗</a></sub></p>
+
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/rag-kit"><img src="./assets/work-rag-kit.svg" width="100%" alt="rag-kit — multi-tenant RAG platform" /></a>
+      <a href="https://github.com/shamiulriyad/rag-kit"><img src="./assets/card-rag-kit.svg" width="100%" alt="rag-kit (SEP → OCT 2026): Multi-tenant RAG SaaS: knowledge bases, PDF ingestion, cited chat, teams, usage limits and an operator admin panel." /></a>
       <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/rag-kit">Repository ↗</a></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/NogorSathi_UIU_GemmaHackathon"><img src="./assets/work-nogorsathi.svg" width="100%" alt="NogorSathi AI — autonomous Gemma 4 commuter agent" /></a>
+      <a href="https://github.com/shamiulriyad/NogorSathi_UIU_GemmaHackathon"><img src="./assets/card-nogorsathi.svg" width="100%" alt="NogorSathi AI (JUL 2026): A Gemma 4 function-calling agent that weighs traffic, waterlogging, night safety and fare to choose a commute." /></a>
       <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/NogorSathi_UIU_GemmaHackathon">Repository ↗</a></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/Ml-bangladesh-hackthon"><img src="./assets/work-chokh.svg" width="100%" alt="Chokh — AI eyes for the visually impaired" /></a>
-      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/Ml-bangladesh-hackthon">Repository ↗</a> &nbsp;·&nbsp; <a href="https://ml-bangladesh-hackthon-1.onrender.com/">Live demo ↗</a></sub>
+      <a href="https://github.com/shamiulriyad/supplier-quote-checker"><img src="./assets/card-supplier-quote.svg" width="100%" alt="Supplier Quote Checker (NOV 2026): Checks supplier quotations against the purchase request and company rules, then approves, rejects or asks a person." /></a>
+      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/supplier-quote-checker">Repository ↗</a> &nbsp;·&nbsp; <a href="https://supplier-quote-checker-6dxzcg8emkywq5yadryrph.streamlit.app/">Live demo ↗</a></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/lsh26-t035-p12"><img src="./assets/work-takarunway.svg" width="100%" alt="TakaRunway — personal ledger and cashflow-runway manager" /></a>
-      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/lsh26-t035-p12">Repository ↗</a> &nbsp;·&nbsp; <a href="https://lsh26-t035-p12.onrender.com">Live demo ↗</a></sub>
+      <a href="https://github.com/shamiulriyad/Ml-bangladesh-hackthon"><img src="./assets/card-chokh.svg" width="100%" alt="Chokh (AUG 2026): Narrates the surroundings and reads printed text aloud in Bengali, hazards first, with no button to press." /></a>
+      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/Ml-bangladesh-hackthon">Repository ↗</a> &nbsp;·&nbsp; <a href="https://ml-bangladesh-hackthon-1.onrender.com/">Live demo ↗</a></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/mango-fraud-detection-system"><img src="./assets/work-mango.svg" width="100%" alt="Mango Fraud Detection — computer vision" /></a>
+      <a href="https://github.com/shamiulriyad/ShilpoHubBD"><img src="./assets/card-shilpohub.svg" width="100%" alt="ShilpoHubBD (JUL → OCT 2026): Connects Bangladeshi artisans with buyers through direct commerce, live auctions, realtime chat and traceability." /></a>
+      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/ShilpoHubBD">Repository ↗</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/bruhcode-platform"><img src="./assets/card-bruhcode.svg" width="100%" alt="BruhCode (OCT 2026): Pulls contests from Codeforces, LeetCode, AtCoder, CodeChef and GeeksforGeeks into one calendar, with live rooms." /></a>
+      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/bruhcode-platform">Repository ↗</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/mango-fraud-detection-system"><img src="./assets/card-mango.svg" width="100%" alt="Mango Fraud Detection (JUL → SEP 2026): Identifies a mango's real variety from a photo and scores fraud against the seller's claimed variety and price." /></a>
       <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/mango-fraud-detection-system">Repository ↗</a></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/sust_preli"><img src="./assets/work-queuestorm.svg" width="100%" alt="QueueStorm Investigator — AI support copilot for digital finance" /></a>
-      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/sust_preli">Repository ↗</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/rag-learning"><img src="./assets/work-english-rag.svg" width="100%" alt="English Learning RAG — grounded answers with page citations" /></a>
-      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/rag-learning">Repository ↗</a></sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/shamiulriyad/ShilpoHubBD"><img src="./assets/work-shilpohub.svg" width="100%" alt="ShilpoHubBD — heritage marketplace platform" /></a>
-      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/ShilpoHubBD">Repository ↗</a></sub>
+      <a href="https://github.com/shamiulriyad/lsh26-t035-p12"><img src="./assets/card-takarunway.svg" width="100%" alt="TakaRunway (AUG 2026): Personal ledger and cashflow-runway manager for salaried professionals in Dhaka." /></a>
+      <br /><sub>&nbsp;<a href="https://github.com/shamiulriyad/lsh26-t035-p12">Repository ↗</a> &nbsp;·&nbsp; <a href="https://lsh26-t035-p12.onrender.com">Live demo ↗</a></sub>
     </td>
   </tr>
 </table>
 
-<img src="./assets/sub-squad.svg" width="100%" alt="The full squad — every other project" />
+<img src="./assets/work-timeline.svg" width="100%" alt="Build log: every 2026 project on a calendar by the months it was built" />
 
-| | Project | What it is | Stack |
-|:--|:--|:--|:--|
-| `01` | [**AI Study Assistant**](https://github.com/shamiulriyad/AI-Study-Assistant) | Ask by text or voice and get a simple Bangla answer, read aloud | <sub>React · .NET 8 · Gemini</sub> |
-| `02` | [**Smart Shelf Robot**](https://github.com/shamiulriyad/smart-shelf-autonomous-robot) | Vision-guided pick-and-place prototype with ArUco markers and A* planning | <sub>Python · OpenCV</sub> |
-| `03` | [**Smart Office Monitor**](https://github.com/shamiulriyad/Techathon_TheLastDance) | IUT Techathon: simulated IoT office with a live 3D dashboard and a Discord bot | <sub>Node.js · Socket.IO · React · SQLite</sub> |
-| `04` | [**CoWork Booking API**](https://github.com/shamiulriyad/ICT_Fest_Hackathon_Preliminary) | IUT ICT Fest agentic AI hackathon: multi-tenant booking API, bugs fixed to contract | <sub>FastAPI · SQLAlchemy · JWT</sub> |
-| `05` | [**QueueStorm Ticket Sorter**](https://github.com/shamiulriyad/sust_hacathon) | bKash SUST mock round: rules-based Bangla and English ticket classifier | <sub>ASP.NET Core 8</sub> |
-| `06` | [**Doctor MCP Server**](https://github.com/shamiulriyad/make-my-mcp-server) | MCP server foundation for doctor scheduling over an existing MySQL database | <sub>Node.js · Express · MySQL</sub> |
-| `07` | [**E-Learning API**](https://github.com/shamiulriyad/DatabaseHub) | Courses, assessments, payments and gamification behind a REST API | <sub>ASP.NET Core · PostgreSQL</sub> |
-| `08` | [**learnEnglish & web builds**](https://github.com/shamiulriyad/web-Project) | AI grammar-learning platform plus FreshBox, Startup and coding-platform builds | <sub>React · ASP.NET Core · OpenAI</sub> |
-| `09` | [**Flappy Bird**](https://github.com/shamiulriyad/lag-legend) | A Java Swing clone of Flappy Bird | <sub>Java · Swing</sub> |
-| `10` | [**AI Algorithms**](https://github.com/shamiulriyad/AI-ML) | Constraint satisfaction and A* search, implemented from scratch | <sub>Python</sub> |
-| `11` | [**Portfolio**](https://riyadsn.vercel.app/) | Personal portfolio site (live, private repo) | <sub>React · .NET · Supabase</sub> |
+<img src="./assets/sub-more.svg" width="100%" alt="More builds — every other project, newest first" />
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/rag-universe"><img src="./assets/more-rag-universe.svg" width="100%" alt="RAG Universe (NOV 2026): An open course on RAG: maths, algorithms, evaluation and production systems." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/shikho-english"><img src="./assets/more-shikho-english.svg" width="100%" alt="Shikho English (OCT 2026): English tutor for SSC students: grammar checks, explanations, quizzes and progress." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/Avenzaq"><img src="./assets/more-avenzaq.svg" width="100%" alt="Avenzaq (OCT 2026): Multi-vendor marketplace with seller shops, product variants and live notifications." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/smart-shelf-autonomous-robot"><img src="./assets/more-smart-shelf.svg" width="100%" alt="Smart Shelf Robot (SEP 2026): Vision-guided pick-and-place with ArUco markers and A* path planning." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/SayemR0018/MenOfCulture-SynapseGrid.ai"><img src="./assets/more-synapsegrid.svg" width="100%" alt="SynapseGrid.ai (SEP 2026): An LLM reads operator notes; a linear program schedules solar, battery and grid." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/AI-Study-Assistant"><img src="./assets/more-study-assistant.svg" width="100%" alt="AI Study Assistant (SEP 2026): Ask by text or voice and get a simple Bangla answer, read aloud." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/rag-learning"><img src="./assets/more-english-rag.svg" width="100%" alt="English Learning RAG (AUG → NOV 2026): Ask your own PDFs and see the page behind every claim in the answer." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/ICT_Fest_Hackathon_Preliminary"><img src="./assets/more-cowork.svg" width="100%" alt="CoWork Booking API (JUL 2026): Multi-tenant coworking booking API, bugs fixed to a strict contract." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/Techathon_TheLastDance"><img src="./assets/more-smart-office.svg" width="100%" alt="Smart Office Monitor (JUL 2026): Simulated IoT office with a live 3D dashboard and a Discord bot." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/sust_preli"><img src="./assets/more-queuestorm.svg" width="100%" alt="QueueStorm Investigator (JUN 2026): Checks each complaint against the customer's transactions and drafts a safe reply." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/make-my-mcp-server"><img src="./assets/more-doctor-mcp.svg" width="100%" alt="Doctor MCP Server (JUN 2026): MCP server for doctor scheduling over an existing MySQL database." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/AI-ML"><img src="./assets/more-ai-algorithms.svg" width="100%" alt="AI Algorithms (APR → OCT 2026): Constraint satisfaction and A* search, implemented from first principles." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://riyadsn.vercel.app/"><img src="./assets/more-portfolio.svg" width="100%" alt="Portfolio (MAR → OCT 2026): Personal portfolio site, live on Vercel." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/web-Project"><img src="./assets/more-web-builds.svg" width="100%" alt="learnEnglish & web builds (FEB → MAY 2026): AI grammar platform plus FreshBox, Startup and coding-platform builds." /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/DatabaseHub"><img src="./assets/more-elearning-api.svg" width="100%" alt="E-Learning API (JAN → SEP 2026): Courses, assessments, payments and gamification behind a REST API." /></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/shamiulriyad/lag-legend"><img src="./assets/more-flappy.svg" width="100%" alt="Flappy Bird (MAY 2025): A Java Swing take on the flappy-bird arcade game." /></a>
+    </td>
+  </tr>
+</table>
 
 <img src="./assets/sub-practice.svg" width="100%" alt="Training ground — problem-solving archives" />
 
