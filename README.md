@@ -1,3 +1,26 @@
+<div align="center">
+
+<h2 dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h2>
+
+<br />
+
+<h3 dir="rtl" lang="ar">لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</h3>
+
+<sub><i>There is no deity worthy of worship except Allah, and Muhammad (peace be upon him) is the Messenger of Allah.</i></sub>
+
+<br />
+<br />
+
+<h3 dir="rtl" lang="ar">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ</h3>
+
+<sub><i>"My success is only through Allah."</i></sub>
+<br />
+<sub>Surah Hud (11:88)</sub>
+
+</div>
+
+<hr />
+
 <p align="center">
   <img src="https://hits.sh/github.com/shamiulriyad.svg?label=PROFILE%20VIEWS&color=10b981&labelColor=555555&style=flat-square&extraCount=2026" alt="Profile views" />
 </p>
