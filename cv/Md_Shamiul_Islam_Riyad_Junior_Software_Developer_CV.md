@@ -58,7 +58,7 @@ PyPI: [pypi.org/project/ragkit-dev](https://pypi.org/project/ragkit-dev/) | npm:
 
 - 3rd place (2nd runner-up), UIU CSE Project Show (Mar 2026), with the E-Learning Platform.
 - Top 10 of 144 participants, Build with AI Hack Days @ EMK (2026).
-- Top 70 of 700+ teams, Infinity AI BuildFest (Jun 2026).
+- 3x Finalist in national-level hackathons and CSE fests (2026).
 - Featured in Google Developer Experts AI Community Highlights, Build with Gemma @ Bangladesh (Jul 2026).
 - Shipped working builds in 7 hackathons in 2026, often learning a new framework or API on the spot.
 - 575+ problems solved in 55+ contests; LeetCode 1562, CodeChef 1448; 4th place, UIU Team Contest (Jul 2026).
