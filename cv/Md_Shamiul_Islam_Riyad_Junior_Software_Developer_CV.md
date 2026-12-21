@@ -19,6 +19,7 @@ Computer Science and Engineering student at United International University (gra
 **Frontend Development:** React.js (Project Experience), Component-Based Development, Routing, API Integration  
 **Databases:** PostgreSQL, Supabase, pgvector, Relational Database Design, EF Core Migrations  
 **AI & ML Integration:** Retrieval-Augmented Generation (RAG), LangChain, Qdrant, Gemini API, OpenAI API  
+**Computer Vision:** OpenCV, Ultralytics YOLO, ByteTrack, ArUco Marker Detection, Image Classification  
 **Core Concepts:** Object-Oriented Programming (OOP), Data Structures & Algorithms, Clean / Layered Architecture  
 **Tools & Technologies:** Git, GitHub, GitHub Actions (CI/CD), Docker  
 
